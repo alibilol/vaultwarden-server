@@ -1,0 +1,5 @@
+#Run `docker run --rm -it vaultwarden/server:latest /vaultwarden hash` then follow prompts. Enter the resulting AUTH_TOKEN here.
+ADMIN_TOKEN=''
+
+#Plaintext password for backup zips
+ZIP_PASSWORD=''

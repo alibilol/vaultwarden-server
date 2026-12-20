@@ -1,0 +1,21 @@
+services:
+  caddy:
+    image: caddy:2
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      #Needed for Let's Encrypt HTTP challenge
+      - "80:80"
+      #Where the web UI is hosted
+      - "443:443"
+    volumes:
+      #Location of Caddyfile, Read-Only access
+      - ./conf:/etc/caddy:ro
+      #Docker managed app data
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:
+

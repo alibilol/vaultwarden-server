@@ -1,0 +1,8 @@
+#Updates DuckDNS domain name. Every five minutes
+*/5 * * * * INSERT_PATH_TO/VaultwardenRepo/duckdns/duck.sh
+
+#Wakes up alt PC every night at 2:58 AM for 3:00 AM backup. 
+#Requires wakeonlan tools being installed, and wakonlan being enabled in alt PC's BIOS. 
+58 2 * * * /usr/bin/wakeonlan (ALT_PC_MAC_ADDRESS)
+
+

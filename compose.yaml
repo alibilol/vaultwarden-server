@@ -1,0 +1,7 @@
+name: vaultwarden-full-stack
+
+include:
+  - ./caddy/compose.yaml
+  - ./dnsmasq/compose.yaml
+  - ./vaultwarden/compose.yaml
+  - ./wg-easy/compose.yaml

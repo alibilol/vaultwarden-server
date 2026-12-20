@@ -1,0 +1,16 @@
+services:
+  dnsmasq:
+    image: dockurr/dnsmasq
+    container_name: dnsmasq
+    environment:
+      #DNS servers to pass unmatched queries through to
+      DNS1: "1.1.1.1"
+      DNS2: "1.0.0.1"
+    ports:
+      #Both TCP and UDP necessary for DNS requests. 
+      - "53:53/udp"
+      - "53:53/tcp"
+    volumes:
+      #Location of DNS config, read only access
+      - ./dnsmasq.d:/etc/dnsmasq.d:ro
+    restart: unless-stopped

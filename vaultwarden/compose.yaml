@@ -1,0 +1,33 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    # Edit entries in env file
+    env_file: env
+    environment:
+      - AUTH_TOKEN=${AUTH_TOKEN}
+      # Replace with your domain
+      - DOMAIN=https://vault.example.duckdns.org
+      - SIGNUPS_ALLOWED=false
+    volumes:
+      - vw-data:/data
+  vaultwarden-backup:
+    image: ttionya/vaultwarden-backup:latest
+    container_name: vaultwarden-backup
+    restart: unless-stopped
+    volumes:
+      - vw-data:/bitwarden/data
+      - ./rclone-config:/config/rclone
+    environment:
+      - RCLONE_REMOTE_NAME=  # Run `docker compose run --rm --entrypoint rclone vaultwarden-backup config` and follow prompts to create rclone remote.
+      - RCLONE_REMOTE_DIR=   # Relative to your backup PC user's home folder
+      - CRON=0 3 * * *  #Backups scheduled for 3:00 AM
+      - ZIP_ENABLE=TRUE
+      - ZIP_PASSWORD=${ZIP_PASSWORD}
+      - ZIP_TYPE=7z
+      - BACKUP_KEEP_DAYS=14
+      - TZ=America/Chicago
+
+volumes:
+  vw-data:

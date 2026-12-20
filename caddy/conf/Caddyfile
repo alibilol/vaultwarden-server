@@ -1,0 +1,25 @@
+#Replace domain names and configure admin UI access
+
+vault.example.duckdns.org {
+
+    #Blocks access to Vaultwarden admin UI if request doesn't come from your IP. Uncomment lines and insert your desired LAN address
+
+    #@admin_blocked {
+    #not remote_ip (ADMIN_PC_LAN_ADDRESS)
+    #path /admin*
+    #}
+    #abort @admin_blocked
+
+    reverse_proxy vaultwarden:80
+    
+}
+
+
+wireguard.example.duckdns.org {
+
+    #Same as above for Wireguard admin UI. Uncomment and insert your desired LAN address. 
+
+    #@admin_blocked not remote_ip (ADMIN_PC_LAN_ADDRESS)
+    #abort @admin_blocked
+    reverse_proxy wg-easy:51821
+}
